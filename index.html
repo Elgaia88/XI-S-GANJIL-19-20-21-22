@@ -1,0 +1,1477 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kuis Biologi XI S — Ganjil 2019-2020 &amp; Mid Genap 2021-2022</title>
+  <style>
+    /* Reset dan variabel desain mandiri tanpa dependensi eksternal */
+    :root {
+      --bg-page: #e9eef5;
+      --bg-card: #ffffff;
+      --bg-subtle: #f8fafc;
+      --bg-option: #eef2ff;
+      --bg-option-hover: #dbeafe;
+      --border-card: #cbd5e1;
+      --border-option: #93c5fd;
+      --text-main: #0f172a;
+      --text-muted: #475569;
+      --text-option: #172554;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --success-bg: #dcfce7;
+      --success-border: #16a34a;
+      --success-text: #14532d;
+      --danger-bg: #fee2e2;
+      --danger-border: #dc2626;
+      --danger-text: #7f1d1d;
+      --warn-bg: #fef3c7;
+      --warn-border: #d97706;
+      --warn-text: #78350f;
+      --font-ui: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-option: Georgia, "Times New Roman", serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 20px 14px 36px;
+      font-family: var(--font-ui);
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.55;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 20px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
+      overflow: hidden;
+      margin-bottom: 20px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Header banner */
+    .hero {
+      background: linear-gradient(135deg, #1e3a8a 0%, #1d4ed8 55%, #0f172a 100%);
+      color: #ffffff;
+      padding: 28px 24px;
+    }
+
+    @media (min-width: 640px) {
+      .hero {
+        padding: 34px 36px;
+      }
+    }
+
+    .badge {
+      display: inline-block;
+      background-color: rgba(255, 255, 255, 0.16);
+      color: #eff6ff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .hero h1 {
+      margin: 0 0 8px;
+      font-size: 22px;
+      line-height: 1.3;
+      font-weight: 800;
+    }
+
+    @media (min-width: 640px) {
+      .hero h1 {
+        font-size: 30px;
+      }
+    }
+
+    .hero p {
+      margin: 0;
+      color: #dbeafe;
+      font-size: 14px;
+    }
+
+    .card-body {
+      padding: 22px 20px;
+    }
+
+    @media (min-width: 640px) {
+      .card-body {
+        padding: 30px 34px;
+      }
+    }
+
+    .form-group {
+      margin-bottom: 22px;
+    }
+
+    .form-label {
+      display: block;
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 8px;
+      color: var(--text-main);
+    }
+
+    .text-input {
+      width: 100%;
+      padding: 12px 15px;
+      font-family: var(--font-ui);
+      font-size: 15px;
+      color: var(--text-main);
+      background-color: var(--bg-subtle);
+      border: 2px solid #cbd5e1;
+      border-radius: 12px;
+      outline: none;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .text-input:focus {
+      border-color: var(--primary);
+      background-color: #ffffff;
+    }
+
+    .error-msg {
+      margin-top: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--danger-text);
+    }
+
+    .duration-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .duration-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .duration-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      border: 2px solid #cbd5e1;
+      border-radius: 14px;
+      background-color: var(--bg-subtle);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .duration-card:hover {
+      border-color: #3b82f6;
+      background-color: #eff6ff;
+    }
+
+    .duration-card.selected {
+      border-color: var(--primary);
+      background-color: #dbeafe;
+    }
+
+    .duration-title {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--text-main);
+    }
+
+    .duration-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 14px 22px;
+      font-family: var(--font-ui);
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+      background-color: var(--primary);
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--primary-hover);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Timer & HUD di bagian atas area soal */
+    .hud-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .hud-meta {
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .hud-meta strong {
+      color: var(--text-main);
+    }
+
+    .timer-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background-color: #0f172a;
+      color: #ffffff;
+      padding: 8px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+    }
+
+    .timer-seconds {
+      font-size: 18px;
+      font-variant-numeric: tabular-nums;
+      color: #4ade80;
+    }
+
+    .timer-seconds.warn {
+      color: #facc15;
+    }
+
+    .timer-seconds.danger {
+      color: #f87171;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 11px;
+      background-color: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 100%;
+      background-color: #16a34a;
+      border-radius: 999px;
+      transition: width 0.25s linear, background-color 0.25s ease;
+    }
+
+    .progress-fill.warn {
+      background-color: #eab308;
+    }
+
+    .progress-fill.danger {
+      background-color: #dc2626;
+    }
+
+    .feedback-box {
+      padding: 13px 16px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 14px;
+      margin-bottom: 18px;
+      border: 2px solid transparent;
+    }
+
+    .feedback-correct {
+      background-color: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+    }
+
+    .feedback-wrong {
+      background-color: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger-text);
+    }
+
+    .feedback-timeout {
+      background-color: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: var(--warn-text);
+    }
+
+    .q-number-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      background-color: #e2e8f0;
+      color: #1e293b;
+      padding: 4px 10px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .question-text {
+      margin: 0 0 20px;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    @media (min-width: 640px) {
+      .question-text {
+        font-size: 21px;
+      }
+    }
+
+    /* Pilihan jawaban: font berbeda (Georgia serif) & latar berbeda dari kartu putih & halaman abu-abu */
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-bottom: 22px;
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      padding: 13px 16px;
+      font-family: var(--font-option);
+      font-size: 15.5px;
+      line-height: 1.45;
+      color: var(--text-option);
+      background-color: var(--bg-option);
+      border: 2px solid var(--border-option);
+      border-radius: 14px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background-color: var(--bg-option-hover);
+      border-color: #2563eb;
+      transform: translateX(2px);
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background-color: #ffffff;
+      border: 1px solid #60a5fa;
+      font-family: var(--font-ui);
+      font-size: 13px;
+      font-weight: 800;
+      color: #1e3a8a;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .option-btn.correct {
+      background-color: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+      font-weight: 700;
+    }
+
+    .option-btn.correct .option-letter {
+      background-color: #16a34a;
+      border-color: #15803d;
+      color: #ffffff;
+    }
+
+    .option-btn.wrong {
+      background-color: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger-text);
+      font-weight: 700;
+    }
+
+    .option-btn.wrong .option-letter {
+      background-color: #dc2626;
+      border-color: #b91c1c;
+      color: #ffffff;
+    }
+
+    .option-btn.dimmed {
+      opacity: 0.65;
+    }
+
+    .footer-action {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .footer-action .btn-primary {
+      width: auto;
+      min-width: 210px;
+    }
+
+    @media (max-width: 639px) {
+      .footer-action .btn-primary {
+        width: 100%;
+      }
+    }
+
+    /* Hasil & Review */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    @media (min-width: 640px) {
+      .stats-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .stat-box {
+      padding: 16px;
+      border-radius: 14px;
+      border: 1px solid #cbd5e1;
+      background-color: var(--bg-subtle);
+    }
+
+    .stat-label {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .stat-value {
+      font-size: 28px;
+      font-weight: 800;
+      margin-top: 4px;
+      color: var(--text-main);
+    }
+
+    .review-item {
+      border: 2px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 16px 18px;
+      margin-bottom: 14px;
+      background-color: #ffffff;
+    }
+
+    .review-item.is-correct {
+      border-color: #86efac;
+      background-color: #f0fdf4;
+    }
+
+    .review-item.is-wrong {
+      border-color: #fca5a5;
+      background-color: #fef2f2;
+    }
+
+    .review-item.is-timeout {
+      border-color: #fcd34d;
+      background-color: #fffbeb;
+    }
+
+    .review-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .status-pill {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+    }
+
+    .pill-correct {
+      background-color: var(--success-bg);
+      color: var(--success-text);
+    }
+
+    .pill-wrong {
+      background-color: var(--danger-bg);
+      color: var(--danger-text);
+    }
+
+    .pill-timeout {
+      background-color: var(--warn-bg);
+      color: var(--warn-text);
+    }
+
+    .review-question {
+      font-weight: 700;
+      font-size: 15.5px;
+      margin: 0 0 12px;
+      color: var(--text-main);
+    }
+
+    .review-answers {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 640px) {
+      .review-answers {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    .review-ans-box {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background-color: #eef2ff;
+      border: 1px solid #bfdbfe;
+      font-family: var(--font-option);
+      font-size: 14.5px;
+      color: var(--text-option);
+    }
+
+    .review-ans-label {
+      display: block;
+      font-family: var(--font-ui);
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Layar Pengaturan Awal Kuis -->
+    <section id="start-view" class="card">
+      <div class="hero">
+        <div class="badge">BANK SOAL LENGKAP • 44 SOAL</div>
+        <h1 id="start-quiz-title">Kuis Biologi XI S — Ganjil 2019-2020 &amp; Mid Genap 2021-2022</h1>
+        <p>Latihan interaktif mandiri tanpa koneksi internet. Urutan soal dan pilihan jawaban diacak setiap memulai kuis baru.</p>
+      </div>
+
+      <div class="card-body">
+        <div class="form-group">
+          <label for="player-name-input" class="form-label">Nama Pemain</label>
+          <input
+            type="text"
+            id="player-name-input"
+            class="text-input"
+            placeholder="Masukkan nama pemain (contoh: Andi Pratama)"
+          />
+          <div id="name-error" class="error-msg hidden">Silakan isi nama pemain terlebih dahulu.</div>
+        </div>
+
+        <div class="form-group">
+          <span class="form-label">Durasi Waktu per Soal</span>
+          <div class="duration-grid" id="duration-group">
+            <label class="duration-card" data-seconds="15">
+              <span>
+                <span class="duration-title">15 Detik</span><br />
+                <span class="duration-sub">Waktu cepat</span>
+              </span>
+              <input type="radio" name="duration" value="15" />
+            </label>
+
+            <label class="duration-card selected" data-seconds="30">
+              <span>
+                <span class="duration-title">30 Detik</span><br />
+                <span class="duration-sub">Waktu standar</span>
+              </span>
+              <input type="radio" name="duration" value="30" checked />
+            </label>
+
+            <label class="duration-card" data-seconds="60">
+              <span>
+                <span class="duration-title">1 Menit</span><br />
+                <span class="duration-sub">60 detik per soal</span>
+              </span>
+              <input type="radio" name="duration" value="60" />
+            </label>
+          </div>
+        </div>
+
+        <button type="button" id="start-btn" class="btn-primary">Mulai Kuis</button>
+      </div>
+    </section>
+
+    <!-- Layar Pengerjaan Soal -->
+    <section id="quiz-view" class="hidden">
+      <div class="card">
+        <div class="card-body">
+          <div class="hud-top">
+            <div class="hud-meta">
+              Pemain: <strong id="hud-player">-</strong> &nbsp;|&nbsp;
+              Soal: <strong id="hud-progress">1 / 44</strong>
+            </div>
+            <div class="timer-box" aria-live="polite">
+              <span>Sisa Waktu</span>
+              <span id="timer-seconds" class="timer-seconds">30d</span>
+            </div>
+          </div>
+          <div class="progress-track">
+            <div id="timer-progress" class="progress-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <div id="feedback-banner" class="feedback-box hidden"></div>
+          <div id="question-number-tag" class="q-number-tag">Soal ke-1</div>
+          <h2 id="question-text" class="question-text">Memuat soal...</h2>
+
+          <div id="options-container" class="options-list"></div>
+
+          <div class="footer-action">
+            <span id="helper-text" class="hud-meta">Pilih salah satu jawaban sebelum waktu habis.</span>
+            <button type="button" id="next-btn" class="btn-primary" disabled>Soal Berikutnya</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Layar Hasil & Review -->
+    <section id="result-view" class="hidden">
+      <div class="card">
+        <div class="hero">
+          <div class="badge">REKAP HASIL KUIS</div>
+          <h2 id="result-quiz-title" style="margin:0 0 6px; font-size:24px; font-weight:800;">
+            Kuis Biologi XI S — Ganjil 2019-2020 &amp; Mid Genap 2021-2022
+          </h2>
+          <p id="result-player-line">Nama Pemain: -</p>
+        </div>
+
+        <div class="card-body">
+          <div class="stats-grid">
+            <div class="stat-box">
+              <div class="stat-label">Skor Akhir</div>
+              <div id="stat-score" class="stat-value">0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Jawaban Benar</div>
+              <div id="stat-correct" class="stat-value" style="color:#15803d;">0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Jawaban Salah</div>
+              <div id="stat-wrong" class="stat-value" style="color:#b91c1c;">0</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-label">Waktu Habis</div>
+              <div id="stat-timeout" class="stat-value" style="color:#b45309;">0</div>
+            </div>
+          </div>
+
+          <button type="button" id="restart-btn" class="btn-primary">Mulai Kuis Baru (Acak Ulang)</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-body">
+          <h3 style="margin:0 0 16px; font-size:20px; font-weight:800;">Review Seluruh Soal</h3>
+          <div id="review-container"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      const QUIZ_TITLE = "Kuis Biologi XI S — Ganjil 2019-2020 & Mid Genap 2021-2022";
+
+      // 44 soal unik lengkap dari dokumen, masing-masing dengan 5 pilihan jawaban & answerIndex
+      const QUESTIONS = [
+        {
+          question: "Dinding miokardium yang paling tebal dijumpai pada …",
+          options: ["atrium kiri", "atrium kanan", "ventrikel kiri", "ventrikel kanan", "Aorta"],
+          answerIndex: 2
+        },
+        {
+          question: "Berikut ini yang menyebabkan terjadinya denyut nadi adalah ...",
+          options: [
+            "gerakan jantung memompa darah ke kapiler",
+            "gerakan jantung memompa darah ke vena",
+            "gerakan jantung memompa darah ke arteri",
+            "gerakan paru-paru memompa darah ke arteri",
+            "gerakan paru-paru memompa darah ke vena"
+          ],
+          answerIndex: 2
+        },
+        {
+          question: "Seorang pasien memiliki tekanan darah 130/80, denyut nadi 60 denyut/menit, volume sekuncup 70 ml/denyut, dan frekuensi pernapasan 20 kali/menit. Output jantung orang ini per menit adalah (denyut nadi x volume sekuncup) ...",
+          options: ["1.200 mL", "1.400 mL", "1.600 ml", "4.200 ml", "5.600 mL"],
+          answerIndex: 3
+        },
+        {
+          question: "Tekanan darah Pak Ahmad yang ditunjukkan oleh tensimeter adalah 140/80 mm Hg. Ukuran  80 mm Hg menunjukkan ...",
+          options: [
+            "tekanan sistolis",
+            "darah yang keluar dari jantung",
+            "tekanan diastolis",
+            "otot jantung waktu kontraksi",
+            "jantung waktu mengisap darah dari pembuluh balik"
+          ],
+          answerIndex: 2
+        },
+        {
+          question: "Seseorang yang mempunyai golongan darah A ditransfusi dengan darah yang bergolongan darah O, maka",
+          options: [
+            "akan terjadi aglutinasi karena darah resipien mengandung aglutinin a dan b",
+            "tidak akan terjadi aglutinasi karena darah resiplen tidak mengandung aglutinin a dan b",
+            "tidak akan terjadi aglutinasi karena darah donor dan resipien masing-masing mengandung aglutinogen A",
+            "tidak akan terjadi aglutinasi karena darah donor tidak mengandung aglutinogen A dan B",
+            "terjadi aglutinasi karena darah donor mengandung aglutinin a dan b, darah resipien mengandung aglutinin a"
+          ],
+          answerIndex: 3
+        },
+        {
+          question: "Tenoplas merupakan selaput yang dijumpai pada organel …",
+          options: ["lisosom", "mitokondria", "kloroplas", "vakuola", "retikulum endoplasma"],
+          answerIndex: 3
+        },
+        {
+          question: "Organel yang merupakan tempat berlangsungnya respirasi sel adalah .....",
+          options: ["nukleus", "lisosom", "ribosom", "retikulum endoplasma", "Mitokondria"],
+          answerIndex: 4
+        },
+        {
+          question: "Membran plasma pada sel makhluk hidup memiliki unit dasar struktur penyusunnya berupa ….",
+          options: [
+            "protein periferal",
+            "protein integral",
+            "fosfolipid bilayer",
+            "kompleks glikoprotein-glikolipid",
+            "kolesterol"
+          ],
+          answerIndex: 2
+        },
+        {
+          question: "Kemampuan otot untuk memendek sehingga terjadi penarikan tulang yang berlekatan disebut",
+          options: ["konduktivitas", "iritabilitas", "elastisitas", "ekstensibilitas", "Kontraktibilitas"],
+          answerIndex: 4
+        },
+        {
+          question: "Peranan kalsium dalam kontraksi otot adalah.",
+          options: [
+            "untuk memecah persilangan (ikatan tumpang tindih) seperti halnya fungsi kofaktor pada enzim",
+            "memindahkan asetilkolin dari saraf penerima rangsang ke sel-sel otot",
+            "membantu degradasi ATP untuk menghasilkan energi kontraksi otot",
+            "membantu meneruskan rangsangan dari luar ke sel-sel otot.",
+            "untuk mengikat ke troponin sehingga tempat pengikatan myosin pada filamen aktin menjadi terpapar"
+          ],
+          answerIndex: 4
+        },
+        {
+          question: "Setelah otot bekerja terus menerus akan terasa lelah. Hal ini disebabkan oleh",
+          options: [
+            "penimbunan laktasidogen",
+            "penimbunan asetilkolin",
+            "penimbunan asam laktat",
+            "tubuh kekurangan Ca2+",
+            "tubuh kelebihan Ca2-"
+          ],
+          answerIndex: 2
+        },
+        {
+          question: "Kontraksi otot bisep dan trisep saat kita bermain tenis meja menyebabkan gerakan yaitu ...",
+          options: [
+            "abduksi dan adduksi",
+            "depresi dan elevasi",
+            "supinasi dan pronasi",
+            "rotasi dan ekstensi",
+            "fleksi dan ekstensi"
+          ],
+          answerIndex: 4
+        },
+        {
+          question: "Salah satu fungsi darah pada manusia adalah untuk mengangkut ...",
+          options: [
+            "oksigen dari jaringan tubuh ke paru-paru",
+            "CO2 dari paru-paru ke seluruh jaringan tubuh",
+            "hormon dari kelenjar endokrin ke bagian tubuh tertentu",
+            "sari makanan dari jaringan tubuh ke jonjot usus",
+            "sampah ekskresi dari ginjal ke seluruh jaringan"
+          ],
+          answerIndex: 2
+        },
+        {
+          question: "Darah yang mengandung CO2 paling banyak terdapat di ...",
+          options: ["vena pulmonalis", "arteri pulmonalis", "ventrikel kiri", "arteri koroner", "atrium kiri"],
+          answerIndex: 1
+        },
+        {
+          question: "Dalam keadaan normal pembuluh darah pada manusia tidak mengandung ...",
+          options: ["protrombin", "trombosit", "albumin", "Eritrosit", "Fibrin"],
+          answerIndex: 4
+        },
+        {
+          question: "Sel darah merah yang sudah tua akan dirombak di ...",
+          options: [
+            "sumsum tulang menjadi bilirubin",
+            "sumsum tulang menjadi fikobilin",
+            "hati menjadi bilirubin",
+            "hati menjadi fikobilin",
+            "kelenjar limfe menjadi bilirubin"
+          ],
+          answerIndex: 2
+        },
+        {
+          question: "Which of these stimulate the production of red blood cells?",
+          options: [
+            "low-density lipoproteins",
+            "immunoglobulins",
+            "erythropoietin",
+            "epinephrine",
+            "platelets"
+          ],
+          answerIndex: 2
+        },
+        {
+          question: "Makrofag terbentuk dari sel darah putih ...",
+          options: ["basofil", "eosinofil", "neutrofil", "limfosit", "Monosit"],
+          answerIndex: 4
+        },
+        {
+          question: "Pada pembuluh darah, rata-rata tekanan darah yang paling rendah dijumpai pada ...",
+          options: ["Aorta", "arteri", "kapiler", "vena", "vena cava"],
+          answerIndex: 4
+        },
+        {
+          question: "Foramen ovale pada jantung janin terdapat pada ...",
+          options: [
+            "pangkal jantung",
+            "sekat antara atrium kiri dengan ventrikel kiri",
+            "sekat antara atrium kanan dengan ventrikel kanan",
+            "sekat antara atrium kiri dengan atrium kanan",
+            "sekat antara ventrikel kiri dengan ventrikel kanan"
+          ],
+          answerIndex: 3
+        },
+        {
+          question: "Eritroblastosis fetalis merupakan penyakit yang dapat terjadi apabila bayi rhesus (+) lahir dari orang tua yaitu ayah rhesus........ dan ibu rhesus.........",
+          options: [
+            "(+), (+)",
+            "(-), (-)",
+            "(+), (-)",
+            "(-), (+)",
+            "orang tua harus memiliki rhesus yang sama"
+          ],
+          answerIndex: 2
+        },
+        {
+          question: "Pelebaran abnormal pembuluh darah vena yang biasanya banyak dijumpai pada daerah betis kaki adalah ...",
+          options: ["varises", "sklerosis", "wasir", "hemofilia", "anemia"],
+          answerIndex: 0
+        },
+        {
+          question: "Setelah makanan dicernakan menjadi sari makanan, zat tersebut akan diserap oleh dinding usus dan dialirkan ke vena porta hepatika. Sari makanan yang tidak terdapat dalam vena porta hepatika adalah",
+          options: ["glukosa", "asam lemak", "asam amino", "mineral", "vitamin"],
+          answerIndex: 1
+        },
+        {
+          question: "Teknik untuk membuka sumbatan berupa plak pada pembuluh darah yang tidak parah dengan menggunakan kateter yang dilengkapi balon adalah .",
+          options: ["angioplasti", "bypass", "pacemaker", "ECG", "terapi gen"],
+          answerIndex: 0
+        },
+        {
+          question: "Vena cava inferior adalah vena yang membawa darah yang kaya CO2 menuju ...",
+          options: ["atrium kanan", "atrium kiri", "ventrikel kiri", "ventrikel kanan", "Aorta"],
+          answerIndex: 0
+        },
+        {
+          question: "Tulang dapat bergerak karena ditarik oleh struktur yang terdapat pada ujung otot yang menempel ke tulang yaitu ...",
+          options: ["ligament", "tendon", "jaringan tulang rawan", "sistem Havers", "miofilamen"],
+          answerIndex: 1
+        },
+        {
+          question: "Jaringan otot dapat berkontraksi karena terdapat ...",
+          options: ["discus interkalaris", "miofibril", "kanalikuli", "lamela", "Lakuna"],
+          answerIndex: 1
+        },
+        {
+          question: "Bagian dari saluran pencernaan yang paling berperan dalam penyerapan zat makanan adalah",
+          options: ["lambung", "duodenum", "jejunun", "ileum", "sekum"],
+          answerIndex: 3
+        },
+        {
+          question: "Enzim erepsin berfungsi untuk memecahkan",
+          options: [
+            "protein menjadi asam nukleat",
+            "amilum menjadi glukosa",
+            "pepton menjadi asam ammo",
+            "lemak menjadi asam lemak",
+            "maltosa menjadi glukosa"
+          ],
+          answerIndex: 2
+        },
+        {
+          question: "Pengaktifan pepsinogen menjadi pepsin pada lambung dibantu oleh .........",
+          options: ["CaCO3", "Ca2+", "HCl", "CaCl", "Enterokinase"],
+          answerIndex: 2
+        },
+        {
+          question: "Enzim yang perperan untuk mencernakan amilum di rongga mulut adalah ......",
+          options: ["enzim renin", "enzim katalase", "enzim ptialin", "enzim lipase", "enzim tripsin"],
+          answerIndex: 2
+        },
+        {
+          question: "Enzim lipase berfungsi untuk menghidrolisis emulsi lemak menjadi ..",
+          options: [
+            "kolesterol",
+            "asam lemak dan kolesterol",
+            "asam lemak dan gliserol",
+            "gliserol dan kolesterol",
+            "gliserol dan alkobol"
+          ],
+          answerIndex: 2
+        },
+        {
+          question: "Hormon sekretin berfungsi untuk merangsang sekresi ...",
+          options: ["air ludah", "getah lambung", "getah usus halus", "kandung empedu", "getah pankreas"],
+          answerIndex: 4
+        },
+        {
+          question: "Produksi HCI yang berlebihan pada lambung dapat mengakibatkan penyakit ...",
+          options: ["ulkus", "caries", "diare", "parotitis", "apendisitis"],
+          answerIndex: 0
+        },
+        {
+          question: "Dalam proses respirasi oksigen dapat berdifusi dari alveolus ke pembuluh darah karena ...",
+          options: [
+            "alveolus terletak pada ujung saluran pernapasan",
+            "membran alveolus tipis dan lembap",
+            "permukaan alveolus sangat luas",
+            "alveolus dikelilingi oleh pembuluh vena",
+            "oksigen diangkut oleh hemoglobin dalam darah"
+          ],
+          answerIndex: 1
+        },
+        {
+          question: "Paru-paru dibungkus oleh selaput penibungkus paru-paru yaitu",
+          options: ["peritoneum", "Perikardium", "Pleura", "kapsul bowman", "alveolus"],
+          answerIndex: 2
+        },
+        {
+          question: "Di dalam hidung udara pernapasan akan mengalami hal-hal berikut yaitu",
+          options: [
+            "pembebasan kuman",
+            "penghangatan sesuai suhu tubuh",
+            "penetralan zat racun",
+            "pemisahan oksigen dan CO",
+            "pembebasan O2 dari uap air"
+          ],
+          answerIndex: 1
+        },
+        {
+          question: "Sewaktu mengeluarkan napas, diafragma berelaksasi, sehingga rongga dada mengecil, berarti tekanan udara membesar dan udara keluar dari paru-paru, Pernapasan ini disebut...",
+          options: [
+            "pernapasan dalam",
+            "pernapasan luar",
+            "pernapasan seluler",
+            "pernapasan perut",
+            "pernapasan dada"
+          ],
+          answerIndex: 3
+        },
+        {
+          question: "Pernapasan eksternal adalah pertukaran",
+          options: [
+            "udura bebas dengan udara dalam darah",
+            "oksigen di udara bebas dengan udara dalam rongga hidung",
+            "oksigen dari udara bebas dengan CO2 dalam rongga paru-paru",
+            "oksigen dalam kapiler darah dengan CO2 dalam jaringan",
+            "oksigen dalan alveolus dengan CO2 dalam kapiler darah alveolus"
+          ],
+          answerIndex: 4
+        },
+        {
+          question: "Volume udara yang dapat dikeluarkan secara maksimum setelah ekspirasi normal disebut",
+          options: [
+            "volume cadangan ekspirasi",
+            "volurne residu",
+            "volume cadangan inspirasi",
+            "kapasitas vital",
+            "volume tidal"
+          ],
+          answerIndex: 0
+        },
+        {
+          question: "Pada proses respirasi CO2 dapat difusi dari jaringan ke dalam pembuluh darah karena",
+          options: [
+            "diikat oleh hemoglobin",
+            "diisap oleh aliran darah",
+            "konsentrasi O2 pada darah",
+            "menggantikan kedudukan O2 yang keluar",
+            "perbedaan tekanan CO2 pada jaringan dengan tekanan CO di dalam darah"
+          ],
+          answerIndex: 4
+        },
+        {
+          question: "Pengangkutan oksigen oleh hemoglobin dalam sel darah merah adalah dalam bentuk",
+          options: [
+            "usam karbonat",
+            "oksihemoglobin",
+            "ion bikarbonat",
+            "karbaminohaemoglobin",
+            "mioglobin"
+          ],
+          answerIndex: 1
+        },
+        {
+          question: "Karbondioksida sebagai hasil sampingan pembongkaran senyawa organik akan diangkut oleh darah ke paru- paru paling banyak dalam bentuk",
+          options: [
+            "CO dan CO2 yang larut dalam Hb",
+            "HCO3 dalam plasma darah",
+            "HbCO2 dalam darah",
+            "Karbominohemoglobin dalam darah",
+            "senyawa karbohidrat oleh darah"
+          ],
+          answerIndex: 1
+        },
+        {
+          question: "Gangguan pernapasan dengan gejala sukar bernapas, waktu bernafas bunyi dan batuk batuk yang dapat disebabkan alergi, psikis ataupun karena penyakit menurun adalah",
+          options: ["Mirutis", "pleuritis", "asma", "pneumonia", "bronkitis"],
+          answerIndex: 2
+        }
+      ];
+
+      // Algoritma Fisher-Yates untuk mengacak array tanpa mengubah array asal
+      function fisherYatesShuffle(arr) {
+        const list = arr.slice();
+        for (let i = list.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const temp = list[i];
+          list[i] = list[j];
+          list[j] = temp;
+        }
+        return list;
+      }
+
+      // Format skor: (jumlahBenar / totalSoal) * 100, rapi hingga 1 desimal bila bukan bulat
+      function formatScore(correctCount, totalCount) {
+        if (!totalCount) return "0";
+        const score = (correctCount / totalCount) * 100;
+        return Number.isInteger(score) ? String(score) : score.toFixed(1);
+      }
+
+      // Elemen DOM
+      const startView = document.getElementById("start-view");
+      const quizView = document.getElementById("quiz-view");
+      const resultView = document.getElementById("result-view");
+
+      const playerNameInput = document.getElementById("player-name-input");
+      const nameError = document.getElementById("name-error");
+      const durationGroup = document.getElementById("duration-group");
+      const startBtn = document.getElementById("start-btn");
+
+      const hudPlayer = document.getElementById("hud-player");
+      const hudProgress = document.getElementById("hud-progress");
+      const timerSecondsEl = document.getElementById("timer-seconds");
+      const timerProgressEl = document.getElementById("timer-progress");
+
+      const feedbackBanner = document.getElementById("feedback-banner");
+      const questionNumberTag = document.getElementById("question-number-tag");
+      const questionTextEl = document.getElementById("question-text");
+      const optionsContainer = document.getElementById("options-container");
+      const helperText = document.getElementById("helper-text");
+      const nextBtn = document.getElementById("next-btn");
+
+      const resultQuizTitle = document.getElementById("result-quiz-title");
+      const resultPlayerLine = document.getElementById("result-player-line");
+      const statScore = document.getElementById("stat-score");
+      const statCorrect = document.getElementById("stat-correct");
+      const statWrong = document.getElementById("stat-wrong");
+      const statTimeout = document.getElementById("stat-timeout");
+      const restartBtn = document.getElementById("restart-btn");
+      const reviewContainer = document.getElementById("review-container");
+
+      // State sesi kuis
+      const session = {
+        playerName: "Pemain",
+        duration: 30,
+        questions: [],
+        currentIndex: 0,
+        remaining: 30,
+        timerId: null,
+        locked: false,
+        reviews: []
+      };
+
+      function clearQuizTimer() {
+        if (session.timerId !== null) {
+          clearInterval(session.timerId);
+          session.timerId = null;
+        }
+      }
+
+      function getSelectedDuration() {
+        const checked = durationGroup.querySelector('input[name="duration"]:checked');
+        return checked ? parseInt(checked.value, 10) : 30;
+      }
+
+      function updateTimerDisplay() {
+        const rem = Math.max(0, session.remaining);
+        const total = session.duration;
+        const pct = total > 0 ? (rem / total) * 100 : 0;
+
+        timerSecondsEl.textContent = rem + "d";
+        timerProgressEl.style.width = pct + "%";
+
+        timerSecondsEl.classList.remove("warn", "danger");
+        timerProgressEl.classList.remove("warn", "danger");
+
+        if (pct <= 25) {
+          timerSecondsEl.classList.add("danger");
+          timerProgressEl.classList.add("danger");
+        } else if (pct <= 50) {
+          timerSecondsEl.classList.add("warn");
+          timerProgressEl.classList.add("warn");
+        }
+      }
+
+      function runTimer() {
+        clearQuizTimer();
+        session.remaining = session.duration;
+        updateTimerDisplay();
+
+        session.timerId = setInterval(function () {
+          if (session.locked) {
+            clearQuizTimer();
+            return;
+          }
+          session.remaining -= 1;
+          updateTimerDisplay();
+
+          if (session.remaining <= 0) {
+            clearQuizTimer();
+            onTimeOut();
+          }
+        }, 1000);
+      }
+
+      function renderQuestion() {
+        const q = session.questions[session.currentIndex];
+        const num = session.currentIndex + 1;
+        const total = session.questions.length;
+
+        session.locked = false;
+        hudPlayer.textContent = session.playerName;
+        hudProgress.textContent = num + " / " + total;
+        questionNumberTag.textContent = "Soal ke-" + num;
+        questionTextEl.textContent = q.question;
+
+        feedbackBanner.className = "feedback-box hidden";
+        feedbackBanner.textContent = "";
+        helperText.textContent = "Pilih salah satu jawaban sebelum waktu habis.";
+
+        nextBtn.disabled = true;
+        nextBtn.textContent = num === total ? "Lihat Hasil & Review" : "Soal Berikutnya";
+
+        optionsContainer.innerHTML = "";
+        const letters = ["A", "B", "C", "D", "E"];
+
+        q.shuffledOptions.forEach(function (optText, idx) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "option-btn";
+
+          const letterSpan = document.createElement("span");
+          letterSpan.className = "option-letter";
+          letterSpan.textContent = letters[idx] || String(idx + 1);
+
+          const textSpan = document.createElement("span");
+          textSpan.textContent = optText;
+
+          btn.appendChild(letterSpan);
+          btn.appendChild(textSpan);
+
+          btn.addEventListener("click", function () {
+            onSelectAnswer(idx);
+          });
+
+          optionsContainer.appendChild(btn);
+        });
+
+        runTimer();
+      }
+
+      function onSelectAnswer(chosenIdx) {
+        if (session.locked) return;
+        session.locked = true;
+        clearQuizTimer();
+
+        const q = session.questions[session.currentIndex];
+        const isCorrect = chosenIdx === q.correctShuffledIndex;
+        const buttons = optionsContainer.querySelectorAll("button.option-btn");
+
+        buttons.forEach(function (btn, idx) {
+          btn.disabled = true;
+          if (isCorrect) {
+            if (idx === chosenIdx) {
+              btn.classList.add("correct");
+            } else {
+              btn.classList.add("dimmed");
+            }
+          } else {
+            if (idx === chosenIdx) {
+              btn.classList.add("wrong");
+            } else if (idx === q.correctShuffledIndex) {
+              btn.classList.add("correct");
+            } else {
+              btn.classList.add("dimmed");
+            }
+          }
+        });
+
+        feedbackBanner.className = "feedback-box " + (isCorrect ? "feedback-correct" : "feedback-wrong");
+        feedbackBanner.textContent = isCorrect
+          ? "Benar! Pilihan Anda sesuai dengan kunci jawaban."
+          : "Salah! Jawaban yang benar adalah: " + q.correctAnswerText;
+
+        helperText.textContent = "Jawaban sudah terkunci.";
+        nextBtn.disabled = false;
+
+        session.reviews.push({
+          number: session.currentIndex + 1,
+          question: q.question,
+          userAnswer: q.shuffledOptions[chosenIdx],
+          correctAnswer: q.correctAnswerText,
+          status: isCorrect ? "correct" : "wrong"
+        });
+      }
+
+      function onTimeOut() {
+        if (session.locked) return;
+        session.locked = true;
+
+        const q = session.questions[session.currentIndex];
+        const buttons = optionsContainer.querySelectorAll("button.option-btn");
+
+        buttons.forEach(function (btn, idx) {
+          btn.disabled = true;
+          if (idx === q.correctShuffledIndex) {
+            btn.classList.add("correct");
+          } else {
+            btn.classList.add("dimmed");
+          }
+        });
+
+        feedbackBanner.className = "feedback-box feedback-timeout";
+        feedbackBanner.textContent = "Waktu habis! Jawaban yang benar adalah: " + q.correctAnswerText;
+
+        helperText.textContent = "Waktu habis. Silakan tekan tombol lanjut.";
+        nextBtn.disabled = false;
+
+        session.reviews.push({
+          number: session.currentIndex + 1,
+          question: q.question,
+          userAnswer: "Tidak dijawab / Waktu habis",
+          correctAnswer: q.correctAnswerText,
+          status: "timeout"
+        });
+      }
+
+      function showResultScreen() {
+        clearQuizTimer();
+        quizView.classList.add("hidden");
+        startView.classList.add("hidden");
+        resultView.classList.remove("hidden");
+
+        const total = session.questions.length;
+        const correctCount = session.reviews.filter(function (r) { return r.status === "correct"; }).length;
+        const wrongCount = session.reviews.filter(function (r) { return r.status === "wrong"; }).length;
+        const timeoutCount = session.reviews.filter(function (r) { return r.status === "timeout"; }).length;
+
+        resultQuizTitle.textContent = QUIZ_TITLE;
+        resultPlayerLine.textContent = "Nama Pemain: " + session.playerName + " • Durasi per soal: " + session.duration + " detik";
+        statScore.textContent = formatScore(correctCount, total);
+        statCorrect.textContent = String(correctCount);
+        statWrong.textContent = String(wrongCount);
+        statTimeout.textContent = String(timeoutCount);
+
+        reviewContainer.innerHTML = "";
+        session.reviews.forEach(function (item) {
+          const article = document.createElement("div");
+          let itemClass = "review-item";
+          let pillClass = "status-pill";
+          let pillText = "";
+
+          if (item.status === "correct") {
+            itemClass += " is-correct";
+            pillClass += " pill-correct";
+            pillText = "Benar";
+          } else if (item.status === "wrong") {
+            itemClass += " is-wrong";
+            pillClass += " pill-wrong";
+            pillText = "Salah";
+          } else {
+            itemClass += " is-timeout";
+            pillClass += " pill-timeout";
+            pillText = "Waktu Habis";
+          }
+
+          article.className = itemClass;
+
+          const header = document.createElement("div");
+          header.className = "review-header";
+          const numSpan = document.createElement("strong");
+          numSpan.textContent = "Soal #" + item.number;
+          const pillSpan = document.createElement("span");
+          pillSpan.className = pillClass;
+          pillSpan.textContent = pillText;
+          header.appendChild(numSpan);
+          header.appendChild(pillSpan);
+
+          const qP = document.createElement("p");
+          qP.className = "review-question";
+          qP.textContent = item.question;
+
+          const ansGrid = document.createElement("div");
+          ansGrid.className = "review-answers";
+
+          const userBox = document.createElement("div");
+          userBox.className = "review-ans-box";
+          const userLbl = document.createElement("span");
+          userLbl.className = "review-ans-label";
+          userLbl.textContent = "Jawaban Dipilih";
+          const userVal = document.createElement("span");
+          userVal.textContent = item.userAnswer;
+          userBox.appendChild(userLbl);
+          userBox.appendChild(userVal);
+
+          const corrBox = document.createElement("div");
+          corrBox.className = "review-ans-box";
+          const corrLbl = document.createElement("span");
+          corrLbl.className = "review-ans-label";
+          corrLbl.textContent = "Jawaban Benar";
+          const corrVal = document.createElement("span");
+          corrVal.textContent = item.correctAnswer;
+          corrBox.appendChild(corrLbl);
+          corrBox.appendChild(corrVal);
+
+          ansGrid.appendChild(userBox);
+          ansGrid.appendChild(corrBox);
+
+          article.appendChild(header);
+          article.appendChild(qP);
+          article.appendChild(ansGrid);
+
+          reviewContainer.appendChild(article);
+        });
+
+        window.scrollTo(0, 0);
+      }
+
+      // Memulai atau mengulang kuis dengan mengacak ulang seluruh soal dan opsi via Fisher-Yates
+      function startQuiz(playerName, durationSec) {
+        clearQuizTimer();
+        session.playerName = playerName.trim() || "Pemain";
+        session.duration = durationSec;
+        session.currentIndex = 0;
+        session.locked = false;
+        session.reviews = [];
+
+        session.questions = fisherYatesShuffle(QUESTIONS).map(function (q) {
+          const correctText = q.options[q.answerIndex];
+          const shuffled = fisherYatesShuffle(q.options);
+          return {
+            question: q.question,
+            shuffledOptions: shuffled,
+            correctAnswerText: correctText,
+            correctShuffledIndex: shuffled.indexOf(correctText)
+          };
+        });
+
+        startView.classList.add("hidden");
+        resultView.classList.add("hidden");
+        quizView.classList.remove("hidden");
+
+        renderQuestion();
+        window.scrollTo(0, 0);
+      }
+
+      // Interaksi kartu pilihan durasi
+      durationGroup.querySelectorAll(".duration-card").forEach(function (card) {
+        card.addEventListener("click", function () {
+          durationGroup.querySelectorAll(".duration-card").forEach(function (c) {
+            c.classList.remove("selected");
+          });
+          card.classList.add("selected");
+          const radio = card.querySelector('input[type="radio"]');
+          if (radio) radio.checked = true;
+        });
+      });
+
+      startBtn.addEventListener("click", function () {
+        const rawName = playerNameInput.value.trim();
+        if (!rawName) {
+          nameError.classList.remove("hidden");
+          playerNameInput.focus();
+          return;
+        }
+        nameError.classList.add("hidden");
+        startQuiz(rawName, getSelectedDuration());
+      });
+
+      playerNameInput.addEventListener("input", function () {
+        if (playerNameInput.value.trim().length > 0) {
+          nameError.classList.add("hidden");
+        }
+      });
+
+      nextBtn.addEventListener("click", function () {
+        if (!session.locked) return;
+        if (session.currentIndex + 1 < session.questions.length) {
+          session.currentIndex += 1;
+          renderQuestion();
+          window.scrollTo(0, 0);
+        } else {
+          showResultScreen();
+        }
+      });
+
+      restartBtn.addEventListener("click", function () {
+        startQuiz(session.playerName, session.duration);
+      });
+    })();
+  </script>
+</body>
+</html>
